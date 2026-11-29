@@ -2,6 +2,17 @@
 
 **Vendor-agnostic HSM, PKCS#11 and Key Sovereignty Platform**
 
+## Community and Pro
+
+This public repository is **Virtual HSM Studio Community**, licensed under
+Apache-2.0. Its HSM/PKCS#11 tools, six introductory labs and local checklist
+remain available without a paid purchase.
+
+**HSM Lab Kit Pro** is a separate product under development for original
+incident exercises, assessed troubleshooting and learning reports. Its source,
+case solutions and builds are maintained separately; this repository does not
+contain the Pro product. There is no Pro purchase or activation gate in Community.
+
 ## HSM & PKCS#11 Labs — development preview
 
 The `0.6.0-alpha.1` development line adds **Labs** to the Studio console:
@@ -15,9 +26,14 @@ The `0.6.0-alpha.1` development line adds **Labs** to the Studio console:
 - Progress stores only lab/step IDs. Resetting a checklist never deletes keys,
   tokens or files. No account, payment gate or telemetry is added.
 
-Run this branch from source and select **Labs** in the sidebar. The published
+Run `main` from source and select **Labs** in the sidebar. The published
 `0.5.0-alpha.2` installers below predate Labs. Windows preview artifacts are built
 by the **Windows Application Preview** workflow; they remain unsigned test builds.
+The [validated Labs preview](https://github.com/mehmetakifaksoy/virtual-hsm-studio/actions/runs/46273511744)
+contains the `VirtualHsmStudio-0.6.0-alpha.1-Windows-x64` artifact with a Setup
+installer, portable ZIP and checksums. Downloading Actions artifacts requires
+GitHub sign-in; this particular artifact expires on 13 December 2026. For newer
+builds, use the [preview workflow](https://github.com/mehmetakifaksoy/virtual-hsm-studio/actions/workflows/windows-preview.yml).
 Use [the lab guide](docs/LAB_GUIDE.md) to prepare an isolated SoftHSM workspace.
 The [product plan](docs/LAB_PRODUCT_PLAN.md) records the proposed paid content and
 pilot milestones; commercial demand and a clean Windows pilot remain to validate.

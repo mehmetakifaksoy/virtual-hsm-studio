@@ -67,7 +67,7 @@ customers actually use before expanding it.
 | M4 — team expansion | Instructor pack and scoped workshops | Paid team demand and acceptable delivery effort |
 
 M0 is the current development scope. The Labs implementation and this plan are
-development-branch work; existing published installers do not acquire these
+development-preview work available on `main`; existing published installers do not acquire these
 features automatically. Release binaries require their own build and validation.
 M1–M4 remain planned until their evidence is recorded. No sales, video course,
 payment integration or production-readiness result is implied by this document.
