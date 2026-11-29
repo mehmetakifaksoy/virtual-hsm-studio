@@ -2,7 +2,7 @@ name: Windows Application Preview
 
 on:
   push:
-    branches: [feature/key-sovereignty-poc, 'feature/lab-kit-foundation-*']
+    branches: [main, feature/key-sovereignty-poc, 'feature/lab-kit-foundation-*']
   workflow_dispatch:
 
 permissions:
