@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0-alpha.1 — unreleased
+
+- Add six guided HSM/PKCS#11 labs, local self-reported step progress, safe sample
+  creation and actual independent signature checks.
+- Connect lab actions to existing provider, token, key and signing workflows.
+- Preserve unreadable/newer progress records and report persistence failures.
+- Add learning guides, a staged commercial product plan and pilot criteria.
+- Add native SoftHSM CI coverage alongside the existing Windows/Linux matrix.
+- Include the lab guide in preview packages and build the feature branch on Windows.
+
 ## 0.5.0-alpha.2 - 2026-10-07
 
 - Positioned as a Vendor-agnostic HSM, PKCS#11 and Key Sovereignty Platform.

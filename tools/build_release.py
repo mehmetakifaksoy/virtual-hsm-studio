@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.5.0-alpha.2'
+VERSION = '0.6.0-alpha.1'
 TOOLS = (
     ('VirtualHsmStudio', 'Virtual HSM Studio', 'windows.spec'),
     ('HsmKeyManager', 'HSM Key Manager', 'key_manager.spec'),
@@ -59,6 +59,7 @@ def add_notices(bundle):
     (dest/'COMPONENTS.txt').write_text('Python '+sys.version.split()[0]+'\n'+'\n'.join(versions)+'\nQt libraries are dynamically linked. https://www.qt.io/qt-for-python\n',encoding='utf-8')
     shutil.copy2(ROOT/'docs/WINDOWS_POC.md',bundle/'POC-GUIDE.md')
     shutil.copy2(ROOT/'docs/SIGNING_GUIDE.md',bundle/'SIGNING-GUIDE.md')
+    shutil.copy2(ROOT/'docs/LAB_GUIDE.md',bundle/'LAB-GUIDE.md')
     shutil.copy2(ROOT/'LICENSE',bundle/'LICENSE.txt')
     shutil.copy2(ROOT/'README.md',bundle/'README.md')
     shutil.copy2(ROOT/'SECURITY.md',bundle/'SECURITY.md')

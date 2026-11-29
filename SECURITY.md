@@ -1,5 +1,20 @@
 # Security Model
 
+## Guided labs
+
+Labs use disposable data and a dedicated software-provider token store. The
+learning checklist is self-reported and is not a certification or security audit.
+Independent RSA verification checks the selected document/signature/public-key
+relationship only; unreadable inputs are reported separately from invalid signatures.
+
+Local progress stores only known lab and step IDs with a schema version. It does
+not store PINs, cryptographic material, selected file paths or documents. Writes
+use atomic replacement. Unreadable or newer records are preserved and progress
+writes are blocked with a warning. Reset clears checklist entries only; tokens,
+keys and exercise files are unchanged. Samples never overwrite existing files.
+
+No account, network collection or telemetry is introduced by the Labs page.
+
 ## Key Sovereignty POC
 
 AES-256-GCM is real local cryptography supplied by cryptography/OpenSSL. Each operation

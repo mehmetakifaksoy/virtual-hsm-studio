@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 from ..pages import DashboardPage, ObjectsPage, ProvidersPage, SessionsPage, SlotsPage
 from ..pages.audit import AuditPage
 from ..pages.cloud import CloudIntegrationPage
+from ..pages.labs import LabsPage
 from ..pages.sovereignty import KeySovereigntyPage
 
 
@@ -99,6 +100,7 @@ def build_console(self) -> None:
     self.sovereignty_page = KeySovereigntyPage()
     self.cloud_page = CloudIntegrationPage()
     self.audit_page = AuditPage(self.audit)
+    self.labs_page = LabsPage(self.lab_service)
     self.keys_page = QWidget()
     keys_layout = QVBoxLayout(self.keys_page)
     keys_layout.addWidget(
@@ -119,6 +121,7 @@ def build_console(self) -> None:
         self.cloud_page,
         self.sovereignty_page,
         self.audit_page,
+        self.labs_page,
     ):
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -127,7 +130,13 @@ def build_console(self) -> None:
         self.page_stack.addWidget(scroll)
     content_layout.addWidget(self.page_stack, 1)
 
-    root_layout.addWidget(sidebar)
+    sidebar_scroll = QScrollArea()
+    sidebar_scroll.setWidgetResizable(True)
+    sidebar_scroll.setFrameShape(QFrame.Shape.NoFrame)
+    sidebar_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    sidebar_scroll.setFixedWidth(247)
+    sidebar_scroll.setWidget(sidebar)
+    root_layout.addWidget(sidebar_scroll)
     root_layout.addWidget(content, 1)
     self.setCentralWidget(root)
     self.statusBar().showMessage(self._last_status)
@@ -153,4 +162,6 @@ def build_console(self) -> None:
     self.sessions_page.login_requested.connect(self._login_session)
     self.sessions_page.logout_requested.connect(self._logout_session)
     self.objects_page.refresh_requested.connect(self._load_objects)
+    self.labs_page.navigate_requested.connect(self._navigate_lab_action)
+    self.labs_page.sign_requested.connect(self._open_lab_signing)
     self._navigate(0)
