@@ -2,6 +2,28 @@
 
 **Vendor-agnostic HSM, PKCS#11 and Key Sovereignty Platform**
 
+## HSM & PKCS#11 Labs — development preview
+
+The `0.6.0-alpha.1` development line adds **Labs** to the Studio console:
+
+- Six guided exercises: provider setup, a dedicated token, persistent RSA keys,
+  file signing, independent verification and controlled tamper checks.
+- Step instructions, expected results, navigation into existing tools, and a
+  resumable local checklist. Completion is explicitly self-reported.
+- Disposable sample creation that refuses to overwrite files and real RSA
+  signature checking with distinct valid, invalid and input-error outcomes.
+- Progress stores only lab/step IDs. Resetting a checklist never deletes keys,
+  tokens or files. No account, payment gate or telemetry is added.
+
+Run this branch from source and select **Labs** in the sidebar. The published
+`0.5.0-alpha.2` installers below predate Labs. Windows preview artifacts are built
+by the **Windows Application Preview** workflow; they remain unsigned test builds.
+Use [the lab guide](docs/LAB_GUIDE.md) to prepare an isolated SoftHSM workspace.
+The [product plan](docs/LAB_PRODUCT_PLAN.md) records the proposed paid content and
+pilot milestones; commercial demand and a clean Windows pilot remain to validate.
+
+![Labs development preview](docs/images/labs-preview.png)
+
 ## Key Sovereignty alpha preview
 
 HSM management, local Protect-Before-Cloud encryption and cloud BYOK adapters behind vendor-neutral contracts.
@@ -9,7 +31,7 @@ HSM management, local Protect-Before-Cloud encryption and cloud BYOK adapters be
 - Real local AES-256-GCM, fresh local DEKs and nonces; authenticated versioned envelope packages.
 - Explicit virtual/mock wrapping: real AES-GCM wrapping with a process-memory KEK, separate from simulator key metadata. Native PKCS#11 wrapping is not implemented.
 - Offline Cloud KMS External BYOK contracts: create external metadata, obtain import parameters, import wrapped material and inspect status. No credentials, network or upload.
-- Nine modular areas: Dashboard, Providers, Slots/Tokens, Sessions, Objects, Keys, Cloud KMS Integration, Key Sovereignty, Audit/Diagnostics.
+- Ten modular areas: Dashboard, Providers, Slots/Tokens, Sessions, Objects, Keys, Cloud KMS Integration, Key Sovereignty, Audit/Diagnostics, Labs.
 - Closed-schema, in-memory protection/BYOK audit without PINs, raw keys, plaintext, import tokens or credentials.
 
 **Virtual packages are recoverable only while the same process-memory KEK is available. Closing the app or switching provider discards it. Use disposable test files only.** Python memory is not a protected HSM boundary.
@@ -95,10 +117,14 @@ python tools/build_release.py --makensis 'C:\path\to\NSIS\makensis.exe'
 Release builds require Windows x64, development dependencies and NSIS 3.x. Output: `dist/release`.
 Individual portable builds: `tools/build_windows.py`, `tools/build_key_manager.py`, `tools/build_sign_verify.py`.
 Set `SOFTHSM_TEST_MODULE` to a SoftHSM2 module to enable native integration tests; these use temporary token stores.
+The separate **Real SoftHSM workflows** CI job installs the native provider and
+runs the suite with this variable set, covering token persistence and real signing.
 Set `SIGN_TEST_FROZEN_WORKER` to a built `HsmWorker.exe` to test signing with the packaged worker.
 
 ## Documentation
 
+- [Guided HSM and PKCS#11 labs](docs/LAB_GUIDE.md)
+- [Lab Kit product plan and pilot criteria](docs/LAB_PRODUCT_PLAN.md)
 - [Windows installation, configuration and troubleshooting](docs/WINDOWS_POC.md)
 - [Signing walkthrough](docs/SIGNING_GUIDE.md)
 - [Architecture and implemented capabilities](docs/ARCHITECTURE.md)

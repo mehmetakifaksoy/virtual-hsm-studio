@@ -2,6 +2,23 @@
 
 Positioning: **Vendor-agnostic HSM, PKCS#11 and Key Sovereignty Platform**.
 
+## Current development — guided Lab Kit foundation
+
+The `0.6.0-alpha.1` development line adds six in-app learning exercises, local
+self-reported progress, sample creation and independent signature checking.
+The detailed [product plan](docs/LAB_PRODUCT_PLAN.md) is the source of truth for
+the learning product's milestones and commercial hypotheses.
+
+Next completion gates:
+
+- Validate the actual Windows build with a specific SoftHSM version on a clean machine.
+- Observe a new user completing signing and controlled tamper verification.
+- Prepare original course material and a scoped paid pilot offer.
+- Record paid demand, completion and support effort before expanding the package.
+
+The earlier capability milestones below are historical planning categories, not
+release promises. The current README describes implemented behavior.
+
 ## Key Sovereignty milestone — alpha POC
 
 Implemented: local AES-256-GCM, fresh DEKs, authenticated versioned envelopes,
@@ -31,7 +48,7 @@ simulator into a complete desktop HSM management laboratory.
 
 ## v0.2.0 — Foundation
 
-Status: Current
+Status: Historical foundation
 
 - Clean Architecture
 - Virtual HSM provider

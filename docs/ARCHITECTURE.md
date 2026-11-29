@@ -1,5 +1,22 @@
 # Architecture
 
+## Guided learning
+
+The Labs page presents immutable exercises from `application/labs.py` using
+`LabDefinition` and `LabStep` domain models. `LabService` keeps learning progress
+separate from the HSM service. `LabProgressStore` writes schema-versioned known
+lab/step IDs with atomic replacement; malformed or newer files remain untouched.
+
+Navigation signals route learners to the existing provider, token and key pages.
+The signing action opens the existing `SignDialog` only for an explicitly
+connected native provider and an initialized selected token. Verification uses
+the existing independent RSA verifier after file-type/size checks. The Labs page
+does not request PINs or load native modules on its own.
+
+Checklist completion is self-reported. A verification result is displayed
+separately and never automatically awards completion. Sample files are created
+exclusively, and resetting a checklist never changes HSM state or exercise files.
+
 ## Key Sovereignty and Cloud BYOK
 
 Virtual HSM Studio is a Vendor-agnostic HSM, PKCS#11 and Key Sovereignty Platform.

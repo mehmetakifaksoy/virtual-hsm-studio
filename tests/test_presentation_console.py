@@ -41,7 +41,7 @@ def test_console_navigation_has_all_management_pages(monkeypatch) -> None:
     _disable_module_autoload(monkeypatch)
     window = main_window.MainWindow()
     try:
-        assert window.page_stack.count() == 9
+        assert window.page_stack.count() == 10
         assert [button.text() for button in window.navigation] == [
             "Dashboard",
             "Providers",
@@ -52,6 +52,7 @@ def test_console_navigation_has_all_management_pages(monkeypatch) -> None:
             "Cloud KMS Integration",
             "Key Sovereignty",
             "Audit/Diagnostics",
+            "Labs",
         ]
         for index, button in enumerate(window.navigation):
             button.click()

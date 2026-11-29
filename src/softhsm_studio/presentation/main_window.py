@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
 from softhsm_studio.application import HsmService
 from softhsm_studio.application.audit import SafeAudit
 from softhsm_studio.application.cloud import ExternalByokWorkflow
+from softhsm_studio.application.labs import LabService
 from softhsm_studio.application.sovereignty import ProtectBeforeCloud
 from softhsm_studio.domain.models import ProviderKind, SessionInfo, SlotInfo
 from softhsm_studio.infrastructure.cloud.mock import MockCloudKmsAdapter
@@ -20,7 +21,7 @@ from softhsm_studio.infrastructure.local_crypto import AesGcmCipher
 from softhsm_studio.infrastructure.pkcs11 import Pkcs11ModuleProvider
 from softhsm_studio.infrastructure.virtual_hsm import VirtualHsmProvider
 from softhsm_studio.infrastructure.virtual_hsm.wrapping import VirtualMemoryKeyWrapper
-from softhsm_studio.runtime import DisconnectedProvider, prepare_module, settings
+from softhsm_studio.runtime import DisconnectedProvider, prepare_module, settings, user_data_dir
 
 from .pages.object_actions import ObjectActions
 from .pages.session_actions import SessionActions
@@ -42,9 +43,10 @@ class MainWindow(SovereigntyActions, SlotActions, SessionActions, ObjectActions,
         "Cloud KMS Integration",
         "Key Sovereignty",
         "Audit/Diagnostics",
+        "Labs",
     )
 
-    def __init__(self, tool: str = "admin") -> None:
+    def __init__(self, tool: str = "admin", lab_progress_path: Path | None = None) -> None:
         super().__init__()
         self.tool = tool
         self.setWindowTitle("Virtual HSM Studio · HSM Management Console")
@@ -63,6 +65,9 @@ class MainWindow(SovereigntyActions, SlotActions, SessionActions, ObjectActions,
         self.key_wrapper = VirtualMemoryKeyWrapper()
         self.protection = ProtectBeforeCloud(AesGcmCipher(), self.key_wrapper, self.audit)
         self.cloud_workflow = ExternalByokWorkflow(MockCloudKmsAdapter(), self.audit)
+        self.lab_service = LabService(
+            lab_progress_path or user_data_dir() / "labs" / "progress.json"
+        )
         self._build_ui()
         self._render_provider()
         self._render_slots(self.slots)
@@ -89,6 +94,33 @@ class MainWindow(SovereigntyActions, SlotActions, SessionActions, ObjectActions,
         )
         if path:
             self._load_module(Path(path))
+
+    def _navigate_lab_action(self, destination: str) -> None:
+        pages = {"providers": "Providers", "slots": "Slots/Tokens", "keys": "Keys"}
+        page_name = pages.get(destination)
+        if page_name is not None:
+            self._navigate(self.PAGE_NAMES.index(page_name))
+
+    def _open_lab_signing(self) -> None:
+        """Use the explicitly selected native provider and token; never auto-load a module."""
+        if self._busy:
+            self._set_status("Wait for the current provider operation before signing.")
+            return
+        if not isinstance(self.service.provider, Pkcs11ModuleProvider):
+            self._navigate_lab_action("providers")
+            self._set_status(
+                "Connect your SoftHSM PKCS#11 module to sign. "
+                "The Virtual HSM metadata simulator cannot create signatures."
+            )
+            return
+        slot = self._selected_slot()
+        if slot is None or slot.token is None or not slot.token.initialized:
+            self._navigate_lab_action("slots")
+            self._set_status("Select your initialized lab token, then return to Labs to sign.")
+            return
+        from softhsm_studio.sign_app import SignDialog
+
+        SignDialog(self.service, slot, self).exec()
 
     def _load_module(self, path: Path) -> None:
         if not path.exists() or not path.is_file():

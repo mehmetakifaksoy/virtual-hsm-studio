@@ -1,3 +1,3 @@
 """Virtual HSM Studio."""
 
-__version__ = "0.5.0a2"
+__version__ = "0.6.0a1"
